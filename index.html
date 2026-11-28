@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>แดชบอร์ดสุขภาพ 7 วัน</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7f6;--card:#fff;--ink:#16282c;--mute:#5c6f73;--line:#dfe7e6;--ex:#e8743b;--sl:#2f6f8f;--wa:#1f9d8b;--warn:#b4541a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a1c;--card:#172427;--ink:#e8f0ef;--mute:#9bb0b3;--line:#27393c;--ex:#f08a57;--sl:#6bb4d6;--wa:#4cc9b5;--warn:#f0a070;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101a1c;--card:#172427;--ink:#e8f0ef;--mute:#9bb0b3;--line:#27393c;--ex:#f08a57;--sl:#6bb4d6;--wa:#4cc9b5;--warn:#f0a070;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+main{max-width:920px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:1.6rem;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 20px;font-size:.95rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;border-top:4px solid var(--c)}
+.kpi b{display:block;font-size:1.9rem;line-height:1.2}
+.kpi b small{font-size:.9rem;font-weight:500;color:var(--mute)}
+.kpi span{color:var(--mute);font-size:.9rem}
+.kpi em{display:block;font-style:normal;font-size:.82rem;margin-top:4px}
+.ok{color:var(--wa)}.bad{color:var(--warn)}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:20px}
+h2{font-size:1.1rem;margin:0 0 12px}
+.list{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:90px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.day{font-weight:700}
+.act{display:flex;flex-direction:column}
+.act small{color:var(--mute)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tag{font-size:.82rem;padding:2px 9px;border-radius:99px;border:1px solid var(--line)}
+.tag.bad{border-color:var(--warn)}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;min-width:420px;height:auto}
+svg text{fill:var(--mute);font-size:12px;font-family:inherit}
+.legend{color:var(--mute);font-size:.85rem;margin-top:8px}
+.note{color:var(--mute);font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+<h1>แดชบอร์ดสุขภาพ 7 วัน</h1>
+<p class="sub">น้ำหนักตัว 85 กก. · จันทร์ถึงอาทิตย์</p>
+
+<div class="kpis" id="kpis"></div>
+
+<section>
+<h2>กิจกรรมรายวัน</h2>
+<div class="list" id="list"></div>
+</section>
+
+<section>
+<h2>แนวโน้มชั่วโมงนอน</h2>
+<div class="scroll"><svg id="sleep" viewBox="0 0 640 240" role="img" aria-label="กราฟเส้นชั่วโมงนอน 7 วัน"></svg></div>
+<p class="legend">แถบสีอ่อนคือช่วงที่แนะนำ 7–9 ชั่วโมง</p>
+</section>
+
+<section>
+<h2>แนวโน้มปริมาณน้ำที่ดื่ม</h2>
+<div class="scroll"><svg id="water" viewBox="0 0 640 240" role="img" aria-label="กราฟแท่งปริมาณน้ำ 7 วัน"></svg></div>
+<p class="legend">เส้นประคือเป้าหมายประมาณ 3 ลิตรต่อวัน (35 มล. × 85 กก.) ยังไม่รวมวันที่ออกกำลังกายหรืออากาศร้อน</p>
+</section>
+
+<p class="note">เกณฑ์เทียบ: ออกกำลังกายระดับปานกลาง 150 นาทีต่อสัปดาห์ · นอน 7–9 ชั่วโมง · น้ำ 35 มล. ต่อน้ำหนัก 1 กก. ข้อมูลนี้เป็นเพียงภาพรวมทั่วไป ไม่ใช่คำแนะนำทางการแพทย์</p>
+</main>
+
+<script>
+var D=[
+{d:"จันทร์",a:"วิ่ง",m:30,s:7.2,w:1},
+{d:"อังคาร",a:"ปั่นจักรยาน",m:45,s:6.5,w:1},
+{d:"พุธ",a:"วิ่ง",m:30,s:8,w:1},
+{d:"พฤหัสบดี",a:"วิ่ง",m:40,s:6,w:0.8},
+{d:"ศุกร์",a:"ปั่นจักรยาน",m:20,s:8,w:1},
+{d:"เสาร์",a:"วิ่ง",m:30,s:7.2,w:1},
+{d:"อาทิตย์",a:"ปั่นจักรยาน",m:45,s:6.5,w:1}];
+var TARGET=3;
+var days=D.filter(function(x){return x.m>0}).length;
+var total=D.reduce(function(t,x){return t+x.m},0);
+var avgS=D.reduce(function(t,x){return t+x.s},0)/D.length;
+var avgW=D.reduce(function(t,x){return t+x.w},0)/D.length;
+var f=function(n){return n.toFixed(1)};
+
+var K=[
+{c:"var(--ex)",v:days,u:" / 7 วัน",l:"จำนวนวันออกกำลังกาย",n:"ครบทุกวัน",ok:1},
+{c:"var(--ex)",v:total,u:" นาที",l:"เวลาออกกำลังกายรวม",n:"เกิน 150 นาทีที่แนะนำ",ok:1},
+{c:"var(--sl)",v:f(avgS),u:" ชม.",l:"ชั่วโมงนอนเฉลี่ย",n:avgS>=7?"อยู่ในเกณฑ์ 7–9 ชม. แต่ใกล้ขอบล่าง":"ต่ำกว่า 7 ชม.",ok:avgS>=7},
+{c:"var(--wa)",v:f(avgW),u:" ลิตร",l:"น้ำที่ดื่มเฉลี่ยต่อวัน",n:"ราว "+Math.round(avgW/TARGET*100)+"% ของเป้าหมาย 3 ลิตร",ok:0}];
+document.getElementById("kpis").innerHTML=K.map(function(k){
+return '<div class="kpi" style="--c:'+k.c+'"><span>'+k.l+'</span><b>'+k.v+'<small>'+k.u+'</small></b><em class="'+(k.ok?'ok':'bad')+'">'+k.n+'</em></div>'}).join("");
+
+document.getElementById("list").innerHTML=D.map(function(x){
+var sb=x.s<7,wb=x.w<TARGET;
+return '<div class="row"><span class="day">'+x.d+'</span><span class="act">'+x.a+' '+x.m+' นาที</span><span class="tags"><span class="tag'+(sb?' bad':'')+'">นอน '+x.s+' ชม.</span><span class="tag bad">น้ำ '+x.w+' ล.</span></span></div>'}).join("");
+
+var W=640,H=240,L=44,R=16,T=16,B=36,pw=W-L-R,ph=H-T-B;
+function xs(i){return L+pw*(i+.5)/D.length}
+function axes(min,max,step,unit){
+var s="";
+for(var v=min;v<=max+1e-9;v+=step){var y=T+ph*(1-(v-min)/(max-min));
+s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="var(--line)"/><text x="'+(L-8)+'" y="'+(y+4)+'" text-anchor="end">'+v+'</text>'}
+D.forEach(function(x,i){s+='<text x="'+xs(i)+'" y="'+(H-12)+'" text-anchor="middle">'+x.d.replace("พฤหัสบดี","พฤหัส")+'</text>'});
+return s}
+
+(function(){
+var min=5,max=9,Y=function(v){return T+ph*(1-(v-min)/(max-min))};
+var s=axes(min,max,1);
+s+='<rect x="'+L+'" y="'+Y(9)+'" width="'+pw+'" height="'+(Y(7)-Y(9))+'" fill="var(--sl)" opacity=".12"/>';
+var pts=D.map(function(x,i){return xs(i)+","+Y(x.s)}).join(" ");
+s+='<polyline points="'+pts+'" fill="none" stroke="var(--sl)" stroke-width="2.5" stroke-linejoin="round"/>';
+D.forEach(function(x,i){
+s+='<circle cx="'+xs(i)+'" cy="'+Y(x.s)+'" r="5" fill="'+(x.s<7?'var(--warn)':'var(--sl)')+'"/><text x="'+xs(i)+'" y="'+(Y(x.s)-10)+'" text-anchor="middle" style="fill:var(--ink)">'+x.s+'</text>'});
+document.getElementById("sleep").innerHTML=s})();
+
+(function(){
+var min=0,max=3.5,Y=function(v){return T+ph*(1-(v-min)/(max-min))};
+var s=axes(0,3,1);
+var bw=Math.min(40,pw/D.length*.5);
+D.forEach(function(x,i){
+s+='<rect x="'+(xs(i)-bw/2)+'" y="'+Y(x.w)+'" width="'+bw+'" height="'+(Y(0)-Y(x.w))+'" rx="4" fill="var(--wa)"/><text x="'+xs(i)+'" y="'+(Y(x.w)-6)+'" text-anchor="middle" style="fill:var(--ink)">'+x.w+'</text>'});
+s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(TARGET)+'" y2="'+Y(TARGET)+'" stroke="var(--warn)" stroke-width="1.5" stroke-dasharray="6 4"/>';
+document.getElementById("water").innerHTML=s})();
+</script>
+</body>
+</html>
